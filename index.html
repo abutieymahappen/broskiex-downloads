@@ -1,0 +1,965 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BROSKIEX</title><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet"><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#050505;
+color:#fff;
+padding:20px;
+}
+
+#loader{
+position:fixed;
+inset:0;
+background:#050505;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2rem;
+font-weight:800;
+color:#00bfff;
+z-index:9999;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:1.4rem;
+font-weight:800;
+color:#00bfff;
+}
+
+.search{
+margin-bottom:25px;
+}
+
+.search input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:14px;
+background:#111;
+color:white;
+font-size:15px;
+}
+
+.section-title{
+color:#00bfff;
+margin:20px 0 15px;
+font-size:1rem;
+}
+
+.tool-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#101010;
+padding:18px;
+border-radius:16px;
+margin-bottom:12px;
+border:1px solid #1b1b1b;
+transition:.3s;
+cursor:pointer;
+}
+
+.tool-card:hover{
+border-color:#00bfff;
+}
+
+.tool-left h3{
+font-size:15px;
+margin-bottom:5px;
+}
+
+.tool-left p{
+font-size:12px;
+color:#888;
+}
+
+.arrow{
+font-size:24px;
+color:#00bfff;
+}
+
+.banner{
+background:linear-gradient(135deg,#00bfff20,#111);
+padding:20px;
+border-radius:18px;
+margin-bottom:25px;
+border:1px solid #00bfff30;
+}
+
+.banner h2{
+color:#00bfff;
+margin-bottom:8px;
+}
+
+.banner p{
+color:#bbb;
+font-size:13px;
+}
+
+.bottom{
+margin-top:30px;
+text-align:center;
+color:#666;
+font-size:12px;
+}
+.menu-btn{
+font-size:28px;
+color:#00bfff;
+cursor:pointer;
+}
+
+.sidebar{
+position:fixed;
+top:0;
+left:-260px;
+width:250px;
+height:100%;
+background:#0d0d0d;
+padding-top:70px;
+transition:.3s;
+z-index:999;
+border-right:1px solid #222;
+}
+
+.sidebar.active{
+left:0;
+}
+
+.sidebar a{
+display:block;
+padding:18px 25px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid #1a1a1a;
+}
+
+.sidebar a:hover{
+background:#111;
+color:#00bfff;
+}
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:none;
+z-index:998;
+}
+
+.overlay.active{
+display:block;
+}
+
+.back-btn{
+margin-top:20px;
+padding:12px 20px;
+background:#111;
+border:1px solid #00bfff;
+border-radius:12px;
+color:#00bfff;
+cursor:pointer;
+font-size:14px;
+}
+
+.back-btn:hover{
+background:#00bfff;
+color:#000;
+}
+
+/* Popup modal */
+.termux-modal {
+display: none;
+position: fixed;
+z-index: 10000;
+left: 0; top: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.8);
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.termux-content {
+background: #101010;
+padding: 24px;
+border-radius: 16px;
+border: 1px solid #00bfff30;
+width: 100%;
+max-width: 400px;
+color: #FFF;
+max-height: 80vh;
+overflow-y: auto;
+}
+
+.termux-content h3 {
+color: #00bfff;
+margin: 0 0 8px 0;
+text-align: center;
+font-size: 18px;
+}
+
+.termux-content h4 {
+color: #00bfff;
+font-size: 13px;
+margin: 16px 0 6px 0;
+border-bottom: 1px solid #222;
+padding-bottom: 4px;
+}
+
+.warning {
+color: #FF3B30;
+text-align: center;
+font-size: 12px;
+margin-bottom: 16px;
+}
+
+.cmd-btn {
+width: 100%;
+background: #111;
+border: 1px solid #222;
+color: #00FF88;
+padding: 12px;
+margin: 6px 0;
+border-radius: 12px;
+text-align: left;
+font-family: monospace;
+font-size: 13px;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.cmd-btn:hover {
+background: #1a1a1a;
+border-color: #00bfff;
+}
+
+.close-popup {
+margin-top: 16px;
+width: 100%;
+padding: 12px;
+background: #00bfff;
+border: none;
+border-radius: 12px;
+color: #000;
+cursor: pointer;
+font-weight: 600;
+}
+
+.toast {
+position: fixed;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%);
+background: #00bfff;
+color: #000;
+padding: 10px 20px;
+border-radius: 8px;
+display: none;
+font-weight: 600;
+z-index: 10001;
+}
+</style></head>
+<body>
+
+<div id="loader">BROSKIEX</div>
+
+<div class="sidebar" id="sidebar">
+
+<a href="#" onclick="toggleMenu()">✖ Close</a>
+
+<a href="#" onclick="showPage('settings-page')">⚙️ Settings</a>
+
+<a href="#" onclick="showPage('about-page')">ℹ️ About</a>
+
+<a href="#" onclick="showPage('developer-page')">👨‍💻 Developer</a>
+
+<a href="#" onclick="showPage('help-page')">❓ Help</a>
+
+<a href="#" onclick="showPage('contact-page')">📞 Contact Us</a>
+
+<a href="#" onclick="showPage('announcements-page')">🔔 Announcements</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div id="home-page">
+<div class="header">
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="logo">BROSKIEX</div>
+</div>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search tools..." onkeyup="searchTools()">
+</div><div class="banner">
+<h2>🚀 BROSKIEX TOOLS</h2>
+<p>
+Your ultimate toolbox for TV Apps, WhatsApp Utilities,
+Image Tools, Termux Commands and more.
+</p>
+</div>
+
+<h2 class="section-title">📱 TOOLS</h2>
+
+<a href="https://github.com/abutieymahappen/broskiex-downloads/releases/download/V1.0.0/BROSKIEX.STREAM.apk"
+target="_blank"
+style="text-decoration:none;color:white;">
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>BROSKIEX STREAM</h3>
+<p>DOWNLOAD APK</p>
+</div>
+
+<div class="arrow">›</div>
+
+</div>
+
+</a>
+
+<div class="tool-card" onclick="showImagePopup()">
+<div class="tool-left">
+<h3>🖼️ Image Tools</h3>
+<p>IMAGE EDITING & GENERATORS</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="showWhatsAppPopup()">
+<div class="tool-left">
+<h3>📱 WhatsApp Tools</h3>
+<p>BACKUP & AUTOMATION</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="showTermuxPopup()">
+<div class="tool-left">
+<h3>💻 Termux Tools & Commands</h3>
+<p>USE AT YOUR OWN RISK!</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="showComingSoonPopup()">
+<div class="tool-left">
+<h3>⚙️ Coming Soon</h3>
+<p>CHECK WHAT'S COMING</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+</div>
+<!-- Termux Popup Modal -->
+<div id="termuxPopup" class="termux-modal">
+  <div class="termux-content">
+    <h3>💻 Termux Tools & Commands</h3>
+    <p class="warning">USE AT YOUR OWN RISK!</p>
+    
+    <h4>🔧 CORE SETUP</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg update && pkg upgrade -y')">pkg update && pkg upgrade -y</button>
+    <button class="cmd-btn" onclick="copyCmd('termux-setup-storage')">termux-setup-storage</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install root-repo x11-repo')">pkg install root-repo x11-repo</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install tsu -y')">pkg install tsu -y</button>
+    <button class="cmd-btn" onclick="copyCmd('termux-wake-lock')">termux-wake-lock</button>
+    
+    <h4>🐍 DEV LANGUAGES</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install python -y')">pkg install python -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install --upgrade pip')">pip install --upgrade pip</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install requests beautifulsoup4 flask colorama')">pip install requests beautifulsoup4 flask colorama</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install nodejs-lts -y')">pkg install nodejs-lts -y</button>
+    <button class="cmd-btn" onclick="copyCmd('npm install -g http-server nodemon')">npm install -g http-server nodemon</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install php composer -y')">pkg install php composer -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install golang -y')">pkg install golang -y</button>
+    
+    <h4>🌐 NETWORK & SCANNING</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install nmap -y')">pkg install nmap -y</button>
+    <button class="cmd-btn" onclick="copyCmd('nmap -sV -p 1-1000 localhost')">nmap -sV -p 1-1000 localhost</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install iperf -y')">pkg install iperf -y</button>
+    <button class="cmd-btn" onclick="copyCmd('ping -c 4 8.8.8.8')">ping -c 4 8.8.8.8</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install traceroute -y')">pkg install traceroute -y</button>
+    <button class="cmd-btn" onclick="copyCmd('ifconfig')">ifconfig</button>
+    <button class="cmd-btn" onclick="copyCmd('curl ifconfig.me')">curl ifconfig.me</button>
+    
+    <h4>📁 GIT & FILES</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install git -y')">pkg install git -y</button>
+    <button class="cmd-btn" onclick="copyCmd('git clone https://github.com/termux/termux-packages')">git clone https://github.com/termux/termux-packages</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install zip unzip tar -y')">pkg install zip unzip tar -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install wget curl -y')">pkg install wget curl -y</button>
+    <button class="cmd-btn" onclick="copyCmd('ls -la && du -sh *')">ls -la && du -sh *</button>
+    <button class="cmd-btn" onclick="copyCmd('cp -r /sdcard/DCIM ~/storage/photos')">cp -r /sdcard/DCIM ~/storage/photos</button>
+    
+    <h4>🚀 SERVERS & SSH</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install openssh -y && sshd')">pkg install openssh -y && sshd</button>
+    <button class="cmd-btn" onclick="copyCmd('whoami && passwd')">whoami && passwd</button>
+    <button class="cmd-btn" onclick="copyCmd('python -m http.server 8080')">python -m http.server 8080</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install apache2 -y')">pkg install apache2 -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install nginx -y')">pkg install nginx -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install mariadb -y')">pkg install mariadb -y</button>
+    
+    <h4>⚡ UTILITIES</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install ffmpeg -y')">pkg install ffmpeg -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install imagemagick -y')">pkg install imagemagick -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install tmux -y')">pkg install tmux -y</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install htop -y && htop')">pkg install htop -y && htop</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install neofetch -y && neofetch')">pkg install neofetch -y && neofetch</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install nano vim -y')">pkg install nano vim -y</button>
+    
+    <button class="close-popup" onclick="closeTermuxPopup()">Close</button>
+  </div>
+</div>
+
+<!-- WhatsApp Tools Popup Modal -->
+<div id="whatsappPopup" class="termux-modal">
+  <div class="termux-content">
+    <h3>📱 WhatsApp Tools</h3>
+    <p class="warning">USE ON YOUR OWN ACCOUNT ONLY!</p>
+    
+    <h4>💾 BACKUP & RESTORE</h4>
+    <button class="cmd-btn" onclick="copyCmd('cd /sdcard/WhatsApp/Databases')">cd /sdcard/WhatsApp/Databases</button>
+    <button class="cmd-btn" onclick="copyCmd('cp msgstore.db.crypt14 ~/storage/backup/')">cp msgstore.db.crypt14 ~/storage/backup/</button>
+    <button class="cmd-btn" onclick="copyCmd('ls /sdcard/WhatsApp/Media/')">ls /sdcard/WhatsApp/Media/</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install sqlite -y')">pkg install sqlite -y</button>
+    
+    <h4>🤖 AUTOMATION & DEV</h4>
+    <button class="cmd-btn" onclick="copyCmd('pip install yowsup2')">pip install yowsup2</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install selenium webdriver-manager')">pip install selenium webdriver-manager</button>
+    <button class="cmd-btn" onclick="copyCmd('npm install whatsapp-web.js')">npm install whatsapp-web.js</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install pywhatkit')">pip install pywhatkit</button>
+    
+    <h4>📊 UTILITIES</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install exiftool -y')">pkg install exiftool -y</button>
+    <button class="cmd-btn" onclick="copyCmd('termux-open-url https://web.whatsapp.com')">termux-open-url https://web.whatsapp.com</button>
+    <button class="cmd-btn" onclick="copyCmd('du -sh /sdcard/WhatsApp/*')">du -sh /sdcard/WhatsApp/*</button>
+    <button class="cmd-btn" onclick="copyCmd('find /sdcard/WhatsApp -name *.jpg | wc -l')">find /sdcard/WhatsApp -name *.jpg | wc -l</button>
+    
+    <button class="close-popup" onclick="closeWhatsAppPopup()">Close</button>
+  </div>
+</div>
+
+<!-- Image Tools Popup Modal -->
+<div id="imagePopup" class="termux-modal">
+  <div class="termux-content">
+    <h3>🖼️ Image Tools</h3>
+    <p class="warning">IMAGE EDITING & GENERATORS</p>
+    
+    <h4>🎨 IMAGE EDITING</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install imagemagick -y')">pkg install imagemagick -y</button>
+    <button class="cmd-btn" onclick="copyCmd('convert input.jpg -resize 50% output.jpg')">convert input.jpg -resize 50% output.jpg</button>
+    <button class="cmd-btn" onclick="copyCmd('convert input.png -colorspace Gray output.png')">convert input.png -colorspace Gray output.png</button>
+    <button class="cmd-btn" onclick="copyCmd('pkg install ffmpeg -y')">pkg install ffmpeg -y</button>
+    <button class="cmd-btn" onclick="copyCmd('ffmpeg -i input.mp4 -vf scale=720:1280 output.mp4')">ffmpeg -i input.mp4 -vf scale=720:1280 output.mp4</button>
+    
+    <h4>🤖 AI IMAGE TOOLS</h4>
+    <button class="cmd-btn" onclick="copyCmd('pip install rembg')">pip install rembg</button>
+    <button class="cmd-btn" onclick="copyCmd('rembg i input.png output.png')">rembg i input.png output.png</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install pillow')">pip install pillow</button>
+    <button class="cmd-btn" onclick="copyCmd('pip install opencv-python')">pip install opencv-python</button>
+    
+    <h4>📥 DOWNLOADS</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install wget -y')">pkg install wget -y</button>
+    <button class="cmd-btn" onclick="copyCmd('wget https://example.com/image.jpg')">wget https://example.com/image.jpg</button>
+    <button class="cmd-btn" onclick="copyCmd('curl -O https://example.com/image.png')">curl -O https://example.com/image.png</button>
+    
+    <h4>🔍 METADATA</h4>
+    <button class="cmd-btn" onclick="copyCmd('pkg install exiftool -y')">pkg install exiftool -y</button>
+    <button class="cmd-btn" onclick="copyCmd('exiftool image.jpg')">exiftool image.jpg</button>
+    <button class="cmd-btn" onclick="copyCmd('identify -verbose image.png')">identify -verbose image.png</button>
+    
+    <button class="close-popup" onclick="closeImagePopup()">Close</button>
+  </div>
+</div>
+
+<!-- Coming Soon Popup Modal -->
+<div id="comingSoonPopup" class="termux-modal">
+  <div class="termux-content">
+    <h3>⚙️ Coming Soon to BROSKIEX</h3>
+    <p class="warning">NEW FEATURES DROPPING SOON!</p>
+    
+    <h4>🤖 WhatsApp Bot Builder</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Build custom bots for your own WhatsApp. Auto-reply, scheduled messages, group management, and more.
+    </p>
+    
+    <h4>WhatsApp Ban & Unban</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    WhatsApp ban & unban..u can use to ban people from WhatsApp & unban
+    </p>
+    
+    <h4>🔐 Ethical Hacking Lab</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Learn pentesting on your own devices. Metasploit, Nmap, Hydra tutorials for TryHackMe & HackTheBox practice.
+    </p>
+    
+    <h4>📱 WA Data Manager</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Backup & restore your chats, analyze storage usage, compress WA media, export your message history.
+    </p>
+    
+    <h4>🛡️ Account Security</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Check active sessions, enable 2FA, secure your WhatsApp with security audits and safety guides.
+    </p>
+    
+    <h4>🐧 Kali Linux on Android</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Step-by-step guide to install Kali NetHunter in Termux. Full desktop + hacking tools on your phone.
+    </p>
+    
+<h4>Phishing Tools</h4>
+    <p style="color:#888; font-size:12px; margin:6px 0 12px 0; line-height:1.4;">
+    Step-by-step guide to install Phishing tools in Termux.
+    </p>
+    
+    <button class="close-popup" onclick="closeComingSoonPopup()">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">Copied to clipboard!</div>
+
+<div id="settings-page" style="display:none;">
+<h2 class="section-title">⚙️ Settings</h2>
+
+<div class="tool-card" onclick="toggleTheme()">
+<div class="tool-left">
+<h3>🌙 Theme Mode</h3>
+<p>Switch between Dark and AMOLED Black</p>
+</div>
+<div class="arrow" id="theme-status">DARK</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>🎨 Accent Color</h3>
+<p>Pick your favorite BROSKIEX color</p>
+</div>
+<input type="color" id="color-picker" value="#00bfff" style="width:40px; height:40px; border:none; background:none; cursor:pointer;" onchange="changeAccent(this.value)">
+</div>
+
+<div class="tool-card" onclick="changeFontSize()">
+<div class="tool-left">
+<h3>🔤 Font Size</h3>
+<p>Make text bigger or smaller</p>
+</div>
+<div class="arrow" id="font-status">NORMAL</div>
+</div>
+
+<div class="tool-card" onclick="window.open('https://broskiextools.netlify.app/', '_blank')">
+<div class="tool-left">
+<h3>🔄 Check for Updates</h3>
+<p>Get latest version from official site</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="clearSearchHistory()">
+<div class="tool-left">
+<h3>🗑️ Clear Search History</h3>
+<p>Remove all saved searches</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="exportSettings()">
+<div class="tool-left">
+<h3>💾 Export Settings</h3>
+<p>Backup your customizations</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="resetApp()">
+<div class="tool-left">
+<h3>⚠️ Reset Everything</h3>
+<p>Return to default BROSKIEX look</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+<div id="about-page" style="display:none;">
+<h2 class="section-title">ℹ️ About BROSKIEX</h2>
+
+<div class="banner">
+
+<p>
+Your ultimate Android toolbox for developers, creators.
+</p>
+</div>
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>📱 Version</h3>
+<p>BROSKIEX v1.0.0 - 2026 Release</p>
+</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>⚡ What We Do</h3>
+<p>
+TV Apps • WhatsApp Utilities • Image Tools • Termux Commands • 
+Automation Scripts • Developer Tools
+</p>
+</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>🛡️ Our Mission</h3>
+<p>
+Provide ethical tools...
+</p>
+</div>
+</div>
+
+<div class="tool-card" onclick="window.open('https://broskiextools.netlify.app/', '_blank')">
+<div class="tool-left">
+<h3>🌐 Official Site</h3>
+<p>broskiextools.netlify.app</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="window.open('https://wa.me/27687085163', '_blank')">
+<div class="tool-left">
+<h3>💬 Join Community</h3>
+<p>Message us: 27687085163</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+
+<div id="developer-page" style="display:none;">
+<h2 class="section-title">👨‍💻 Developers</h2>
+
+<div class="banner">
+<h2>ABUTIEY MAHAPPEN</h2>
+<p>Developer of BROSKIEXTOOL</p>
+</div>
+<div class="banner">
+<h2>MRDIEHARD</h2>
+<p>CO DEVELOPER</p>
+</div>
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+
+<div id="help-page" style="display:none;">
+<h2 class="section-title">❓ Help Center</h2>
+
+<div class="banner">
+
+<p>Quick guides for all tools. Tap any card to copy commands.</p>
+</div>
+
+<div class="tool-card" onclick="showTermuxPopup()">
+<div class="tool-left">
+<h3>💻 How to Use Termux Tools</h3>
+<p>1. Install Termux → 2. Copy command → 3. Paste in Termux → 4. Run</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="showWhatsAppPopup()">
+<div class="tool-left">
+<h3>📱 WhatsApp Tools Guide</h3>
+<p>Backup chats, auto-reply setup, storage cleaning explained</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="showImagePopup()">
+<div class="tool-left">
+<h3>🖼️ Image Tools Guide</h3>
+<p>Resize, convert, remove background using Termux commands</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card">
+<div class="tool-left">
+<h3>🔧 Common Fixes</h3>
+<p>Permission denied? Use: termux-setup-storage<br>
+Command not found? Run: pkg update && pkg upgrade</p>
+</div>
+</div>
+
+<div class="tool-card" onclick="window.open('https://wa.me/27687085163?text=Help%20with%20BROSKIEX', '_blank')">
+<div class="tool-left">
+<h3>💬 Still Stuck?</h3>
+<p>TAP TO MESSAGE SUPPORT: 27687085163</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+
+<div id="contact-page" style="display:none;">
+<h2 class="section-title">📞 Contact Us</h2>
+
+<div class="banner">
+<h2>💬 Need Help?</h2>
+<p>Contact the BROSKIEX team directly on WhatsApp</p>
+</div>
+
+<div class="tool-card" onclick="window.open('https://wa.me/27687085163', '_blank')">
+<div class="tool-left">
+<h3>📱 WhatsApp: 27687085163</h3>
+<p>TAP TO CHAT WITH US</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="window.open('mailto:broskiex@gmail.com', '_blank')">
+<div class="tool-left">
+<h3>📧 Email Support</h3>
+<p>broskiex@gmail.com</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<div class="tool-card" onclick="window.open('https://broskiextools.netlify.app/', '_blank')">
+<div class="tool-left">
+<h3>🌐 Official Website</h3>
+<p>broskiextools.netlify.app</p>
+</div>
+<div class="arrow">›</div>
+</div>
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+
+<div id="announcements-page" style="display:none;">
+<h2 class="section-title">🔔 Announcements</h2>
+
+<div class="banner">
+<p>Latest BROSKIEX updates.</p><br><br>
+
+This section contains important information regarding BROSKIEX.
+
+For the latest announcements, feature releases, bug fixes, and Android revisions, please visit our official updates page.
+<a href="https://broskiextools.netlify.app/" style="color:#00bfff;">
+🚀 View Updates
+</a>
+<br><br>
+⚡ New updates are posted regularly.<br><br><br>
+
+Thank you for being part of the BROSKIEX community.
+</div>
+
+
+<button class="back-btn" onclick="showPage('home-page')">← Back</button>
+</div>
+<script>
+
+window.onload=()=>{
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},1200);
+};
+
+function searchTools(){
+const value=document.getElementById("search").value.toLowerCase();
+const cards=document.querySelectorAll("#home-page .tool-card");
+
+cards.forEach(card=>{
+const text=card.innerText.toLowerCase();
+card.style.display=text.includes(value)?"flex":"none";
+});
+}
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+document.getElementById("overlay").classList.toggle("active");
+}
+
+function showPage(pageId){
+const pages=[
+"home-page",
+"settings-page",
+"about-page",
+"developer-page",
+"help-page",
+"contact-page",
+"announcements-page"
+];
+
+pages.forEach(id=>{
+document.getElementById(id).style.display="none";
+});
+
+document.getElementById(pageId).style.display="block";
+toggleMenu();
+}
+
+// Termux popup functions
+function showTermuxPopup() {
+  document.getElementById('termuxPopup').style.display = 'flex';
+}
+
+function closeTermuxPopup() {
+  document.getElementById('termuxPopup').style.display = 'none';
+}
+
+// WhatsApp popup functions
+function showWhatsAppPopup() {
+  document.getElementById('whatsappPopup').style.display = 'flex';
+}
+
+function closeWhatsAppPopup() {
+  document.getElementById('whatsappPopup').style.display = 'none';
+}
+
+// Image popup functions
+function showImagePopup() {
+  document.getElementById('imagePopup').style.display = 'flex';
+}
+
+function closeImagePopup() {
+  document.getElementById('imagePopup').style.display = 'none';
+}
+
+// Coming Soon popup functions
+function showComingSoonPopup() {
+  document.getElementById('comingSoonPopup').style.display = 'flex';
+}
+
+function closeComingSoonPopup() {
+  document.getElementById('comingSoonPopup').style.display = 'none';
+}
+
+function copyCmd(text) {
+  navigator.clipboard.writeText(text);
+  const toast = document.getElementById('toast');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 1200);
+}
+
+// Close popup if clicking outside content
+document.getElementById('termuxPopup').addEventListener('click', function(e) {
+  if(e.target === this) closeTermuxPopup();
+});
+document.getElementById('whatsappPopup').addEventListener('click', function(e) {
+  if(e.target === this) closeWhatsAppPopup();
+});
+document.getElementById('imagePopup').addEventListener('click', function(e) {
+  if(e.target === this) closeImagePopup();
+});
+document.getElementById('comingSoonPopup').addEventListener('click', function(e) {
+  if(e.target === this) closeComingSoonPopup();
+});
+let fontLevel = 0;
+
+function toggleTheme() {
+const body = document.body;
+const status = document.getElementById('theme-status');
+if(body.style.background === 'rgb(0, 0, 0)') {
+body.style.background = '#050505';
+status.innerText = 'DARK';
+localStorage.setItem('broskiex-theme', 'dark');
+} else {
+body.style.background = '#000000';
+status.innerText = 'AMOLED';
+localStorage.setItem('broskiex-theme', 'amoled');
+}
+}
+
+function changeAccent(color) {
+document.documentElement.style.setProperty('--accent', color);
+const elements = document.querySelectorAll('.logo,.section-title,.arrow,.banner h2,.back-btn');
+elements.forEach(el => el.style.color = color);
+document.querySelectorAll('.tool-card:hover').forEach(el => el.style.borderColor = color);
+localStorage.setItem('broskiex-accent', color);
+}
+
+function changeFontSize() {
+const sizes = ['NORMAL', 'LARGE', 'XL'];
+const scales = [1, 1.1, 1.2];
+fontLevel = (fontLevel + 1) % 3;
+document.body.style.fontSize = scales[fontLevel] + 'rem';
+document.getElementById('font-status').innerText = sizes[fontLevel];
+localStorage.setItem('broskiex-font', fontLevel);
+}
+
+function exportSettings() {
+const settings = {
+theme: localStorage.getItem('broskiex-theme'),
+accent: localStorage.getItem('broskiex-accent'),
+font: localStorage.getItem('broskiex-font')
+};
+navigator.clipboard.writeText(JSON.stringify(settings));
+const toast = document.getElementById('toast');
+toast.innerText = 'Settings copied to clipboard!';
+toast.style.display = 'block';
+setTimeout(() => { toast.style.display = 'none'; }, 1200);
+}
+
+function clearSearchHistory() {
+document.getElementById('search').value = '';
+const toast = document.getElementById('toast');
+toast.innerText = 'Search cleared!';
+toast.style.display = 'block';
+setTimeout(() => { toast.style.display = 'none'; }, 1200);
+}
+
+function resetApp() {
+if(confirm('Reset all BROSKIEX customizations?')) {
+localStorage.clear();
+location.reload();
+}
+}
+
+// Load saved settings on startup - add this inside window.onload
+window.addEventListener('load', () => {
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},1200);
+
+// Load theme
+if(localStorage.getItem('broskiex-theme') === 'amoled') {
+document.body.style.background = '#000000';
+document.getElementById('theme-status').innerText = 'AMOLED';
+}
+
+// Load accent color
+const savedAccent = localStorage.getItem('broskiex-accent');
+if(savedAccent) {
+changeAccent(savedAccent);
+document.getElementById('color-picker').value = savedAccent;
+}
+
+// Load font size
+const savedFont = localStorage.getItem('broskiex-font');
+if(savedFont) {
+fontLevel = parseInt(savedFont);
+const scales = [1, 1.1, 1.2];
+const sizes = ['NORMAL', 'LARGE', 'XL'];
+document.body.style.fontSize = scales[fontLevel] + 'rem';
+document.getElementById('font-status').innerText = sizes[fontLevel];
+}
+});
+</script></body>
+  </html>
